@@ -1,6 +1,8 @@
 {%block pretest%}
 {%endblock%}
-{%if external_module_library%}
+{%if test_package%}
+  {%set package=test_package%}
+{%elif external_module_library%}
   {%set package=external_module_library%}
 {%else%}
   {%if webframework%}
