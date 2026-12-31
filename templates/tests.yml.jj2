@@ -32,18 +32,18 @@ jobs:
   test:
     name: {% raw %} ${{ matrix.os }} / ${{ matrix.python_version }}{%endraw%}
 
-    runs-on: {% raw %}ubuntu-24.04{%endraw%}
+    runs-on: {% raw %}${{ matrix.os }}{%endraw%}
 
     strategy:
       fail-fast: false
       matrix:
-        os: [Ubuntu]
-        python_version: ["3.9.25", "3.12.12", "3.13.9", "3.14.1"]
+        os: [ubuntu-24.04, windows-2022, macos-15-intel]
+        python_version: ["3.9.25", "3.12.12", "3.13.9"]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
             python-version: {% raw %} ${{ matrix.python_version }}{% endraw %}
 
@@ -64,6 +64,6 @@ jobs:
           {%endif%}
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v1
+        uses: codecov/codecov-action@v7
         with:
-          name: {% raw %} ${{ matrix.os }} Python ${{ matrix.python-version }}{% endraw %}
+          name: {% raw %} ${{ matrix.os }} Python ${{ matrix.python_version }}{% endraw %}
