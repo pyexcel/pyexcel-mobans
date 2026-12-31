@@ -33,6 +33,7 @@ jobs:
     name: {% raw %} ${{ matrix.os }} / ${{ matrix.python_version }}{%endraw%}
 
     runs-on: {% raw %}ubuntu-24.04{%endraw%}
+
     strategy:
       fail-fast: false
       matrix:
